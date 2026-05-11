@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ produit.nom }}</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: auto; padding: 20px; background: #fdf6f0; }
+        .card { background: white; border-radius: 16px; padding: 30px; box-shadow: 0 2px 12px rgba(0,0,0,0.1); }
+        h1 { color: #c96e6e; margin-bottom: 4px; }
+        .marque { color: #888; font-size: 1rem; margin-bottom: 16px; }
+        .prix { font-size: 1.4rem; color: #c96e6e; font-weight: bold; }
+        .section { margin-top: 20px; }
+        .section h3 { color: #555; border-bottom: 1px solid #eee; padding-bottom: 6px; }
+        .grille2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+        .info { background: #f9f9f9; padding: 8px 12px; border-radius: 8px; font-size: 0.9rem; }
+        .info span { font-weight: bold; color: #444; }
+        .badge { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; margin-right: 6px; }
+        .oui { background: #d1fae5; color: #065f46; }
+        .non { background: #fee2e2; color: #991b1b; }
+        a { color: #c96e6e; }
+        img { width: 100%; max-height: 300px; object-fit: cover; border-radius: 10px; margin-bottom: 20px; }
+        .actions { margin-top: 24px; display: flex; gap: 10px; }
+        .btn { padding: 8px 18px; border-radius: 8px; text-decoration: none; font-size: 0.9rem; }
+        .btn-edit { background: #c96e6e; color: white; }
+        .btn-del { background: #fee2e2; color: #991b1b; }
+        .btn-back { background: #f3f4f6; color: #333; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        {% if produit.image %}<img src="{{ produit.image }}" alt="{{ produit.nom }}">{% endif %}
+        <div class="marque">{{ produit.marque }}</div>
+        <h1>{{ produit.nom }}</h1>
+        <div class="prix">{% if produit.prix %}{{ produit.prix }} MAD{% else %}Prix non renseigné{% endif %}</div>
+
+        <div class="section">
+            <h3>Informations</h3>
+            <div class="grille2">
+                <div class="info"><span>Catégorie :</span> {{ produit.get_categorie_display }}</div>
+                <div class="info"><span>Type de peau :</span> {{ produit.get_type_peau_display }}</div>
+                <div class="info"><span>Contenance :</span> {{ produit.contenance|default:"—" }}</div>
+                <div class="info"><span>Texture :</span> {{ produit.texture|default:"—" }}</div>
+                {% if produit.spf %}<div class="info"><span>SPF :</span> {{ produit.spf }}</div>{% endif %}
+            </div>
+        </div>
+
+        <div class="section">
+            <h3>Caractéristiques</h3>
+            <span class="badge {% if produit.vegan %}oui{% else %}non{% endif %}">🌱 Vegan</span>
+            <span class="badge {% if produit.cruelty_free %}oui{% else %}non{% endif %}">🐰 Cruelty-free</span>
+            <span class="badge {% if produit.sans_parfum %}oui{% else %}non{% endif %}">🌸 Sans parfum</span>
+        </div>
+
+        <div class="section">
+            <h3>Bénéfices</h3>
+            {% if produit.anti_age %}<span class="badge oui">✨ Anti-âge</span>{% endif %}
+            {% if produit.hydratation %}<span class="badge oui">💧 Hydratation</span>{% endif %}
+            {% if produit.eclat %}<span class="badge oui">☀️ Éclat</span>{% endif %}
+            {% if produit.anti_imperfections %}<span class="badge oui">🎯 Anti-imperfections</span>{% endif %}
+        </div>
+
+        {% if produit.description %}
+        <div class="section">
+            <h3>Description</h3>
+            <p>{{ produit.description }}</p>
+        </div>
+        {% endif %}
+
+        {% if produit.ingredients %}
+        <div class="section">
+            <h3>Ingrédients</h3>
+            <p style="font-size:0.85rem; color:#666;">{{ produit.ingredients }}</p>
+        </div>
+        {% endif %}
+
+        <div class="actions">
+            <a href="{% url 'liste_produits' %}" class="btn btn-back">← Retour</a>
+            <a href="{% url 'modifier_produit' produit.pk %}" class="btn btn-edit">✏️ Modifier</a>
+            <a href="{% url 'supprimer_produit' produit.pk %}" class="btn btn-del">🗑️ Supprimer</a>
+        </div>
+    </div>
+</body>
+</html>

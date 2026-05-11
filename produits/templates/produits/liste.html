@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>TechCompare — Produits Skincare</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 1100px; margin: auto; padding: 20px; background: #fdf6f0; }
+        h1 { color: #c96e6e; }
+        .filtres { display: flex; gap: 10px; margin-bottom: 20px; }
+        .filtres select, .filtres button { padding: 8px 12px; border-radius: 6px; border: 1px solid #ddd; }
+        .filtres button { background: #c96e6e; color: white; cursor: pointer; border: none; }
+        .grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; }
+        .carte { background: white; border-radius: 12px; padding: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+        .carte img { width: 100%; height: 180px; object-fit: cover; border-radius: 8px; }
+        .carte h3 { margin: 10px 0 4px; color: #333; font-size: 1rem; }
+        .carte .marque { color: #888; font-size: 0.85rem; }
+        .carte .prix { font-size: 1.1rem; color: #c96e6e; font-weight: bold; margin: 8px 0; }
+        .badges { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+        .badge { background: #f0e6ff; color: #7c3aed; font-size: 0.7rem; padding: 2px 8px; border-radius: 20px; }
+        .badge.vegan { background: #d1fae5; color: #065f46; }
+        .badge.cruelty { background: #fce7f3; color: #9d174d; }
+        a.btn { display: inline-block; margin-top: 10px; padding: 6px 14px; background: #c96e6e; color: white; border-radius: 6px; text-decoration: none; font-size: 0.85rem; }
+        a.ajouter { background: #c96e6e; color: white; padding: 10px 20px; border-radius: 8px; text-decoration: none; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h1>🌸 Produits Skincare</h1>
+        <a href="{% url 'ajouter_produit' %}" class="ajouter">+ Ajouter un produit</a>
+    </div>
+
+    <form method="GET" class="filtres">
+        <select name="categorie">
+            <option value="">Toutes catégories</option>
+            {% for val, label in categories %}
+                <option value="{{ val }}" {% if request.GET.categorie == val %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+        </select>
+        <select name="type_peau">
+            <option value="">Tous types de peau</option>
+            {% for val, label in types_peau %}
+                <option value="{{ val }}" {% if request.GET.type_peau == val %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+        </select>
+        <label><input type="checkbox" name="vegan" {% if request.GET.vegan %}checked{% endif %}> Vegan</label>
+        <button type="submit">Filtrer</button>
+    </form>
+
+    <div class="grille">
+        {% for p in produits %}
+        <div class="carte">
+            {% if p.image %}<img src="{{ p.image }}" alt="{{ p.nom }}">{% endif %}
+            <div class="marque">{{ p.marque }}</div>
+            <h3>{{ p.nom }}</h3>
+            <div class="prix">{% if p.prix %}{{ p.prix }} MAD{% else %}Prix non renseigné{% endif %}</div>
+            <div class="badges">
+                <span class="badge">{{ p.get_categorie_display }}</span>
+                <span class="badge">{{ p.get_type_peau_display }}</span>
+                {% if p.vegan %}<span class="badge vegan">🌱 Vegan</span>{% endif %}
+                {% if p.cruelty_free %}<span class="badge cruelty">🐰 Cruelty-free</span>{% endif %}
+            </div>
+            <a href="{% url 'detail_produit' p.pk %}" class="btn">Voir le produit</a>
+        </div>
+        {% empty %}
+            <p>Aucun produit trouvé.</p>
+        {% endfor %}
+    </div>
+</body>
+</html>

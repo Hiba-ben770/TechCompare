@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>{% if modification %}Modifier{% else %}Ajouter{% endif %} un produit</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 700px; margin: auto; padding: 20px; background: #fdf6f0; }
+        h1 { color: #c96e6e; }
+        .card { background: white; border-radius: 16px; padding: 30px; box-shadow: 0 2px 12px rgba(0,0,0,0.1); }
+        label { display: block; margin-top: 14px; font-weight: bold; color: #555; font-size: 0.9rem; }
+        input, select, textarea { width: 100%; padding: 8px 10px; border: 1px solid #ddd; border-radius: 6px; margin-top: 4px; font-size: 0.95rem; box-sizing: border-box; }
+        .checkbox-group { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+        .checkbox-item { display: flex; align-items: center; gap: 8px; background: #f9f9f9; padding: 8px; border-radius: 6px; }
+        .checkbox-item input { width: auto; }
+        button[type=submit] { margin-top: 24px; width: 100%; padding: 12px; background: #c96e6e; color: white; border: none; border-radius: 8px; font-size: 1rem; cursor: pointer; }
+        button[type=submit]:hover { background: #b05a5a; }
+        a { color: #c96e6e; }
+        h3 { color: #888; font-size: 0.95rem; margin-top: 20px; border-bottom: 1px solid #eee; padding-bottom: 4px; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>{% if modification %}✏️ Modifier le produit{% else %}🌸 Ajouter un produit{% endif %}</h1>
+        <form method="POST">
+            {% csrf_token %}
+            <h3>Informations générales</h3>
+            <label>Marque</label>{{ form.marque }}
+            <label>Nom du produit</label>{{ form.nom }}
+            <label>Catégorie</label>{{ form.categorie }}
+            <label>Prix (MAD)</label>{{ form.prix }}
+            <label>URL de l'image</label>{{ form.image }}
+            <label>Description</label>{{ form.description }}
+
+            <h3>Skincare</h3>
+            <label>Type de peau</label>{{ form.type_peau }}
+            <label>Contenance (ex: 50ml)</label>{{ form.contenance }}
+            <label>Texture</label>{{ form.texture }}
+            <label>SPF (si applicable)</label>{{ form.spf }}
+            <label>Ingrédients</label>{{ form.ingredients }}
+
+            <h3>Certifications</h3>
+            <div class="checkbox-group">
+                <div class="checkbox-item">{{ form.vegan }} <span>Vegan</span></div>
+                <div class="checkbox-item">{{ form.cruelty_free }} <span>Cruelty-free</span></div>
+                <div class="checkbox-item">{{ form.sans_parfum }} <span>Sans parfum</span></div>
+            </div>
+
+            <h3>Bénéfices</h3>
+            <div class="checkbox-group">
+                <div class="checkbox-item">{{ form.anti_age }} <span>Anti-âge</span></div>
+                <div class="checkbox-item">{{ form.hydratation }} <span>Hydratation</span></div>
+                <div class="checkbox-item">{{ form.eclat }} <span>Éclat</span></div>
+                <div class="checkbox-item">{{ form.anti_imperfections }} <span>Anti-imperfections</span></div>
+            </div>
+
+            <button type="submit">{% if modification %}💾 Enregistrer{% else %}✅ Ajouter le produit{% endif %}</button>
+        </form>
+        <p style="margin-top:14px;"><a href="{% url 'liste_produits' %}">← Retour à la liste</a></p>
+    </div>
+</body>
+</html>
